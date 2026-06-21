@@ -1,0 +1,14 @@
+- name: Test polaczenia z Semaphore do VyOS
+  hosts: all
+  gather_facts: no
+
+  tasks:
+    - name: Pobranie wersji systemu operacyjnego VyOS
+      vyos_command:
+        commands:
+          - show version
+      register: wynik
+
+    - name: Wyswietlenie wyniku w konsoli Semaphore
+      debug:
+        var: wynik.stdout_lines
